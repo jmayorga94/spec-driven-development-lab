@@ -3,9 +3,9 @@ description: Reviews architecture decisions, evaluates the impact of changes, an
 tools: ['read', 'search', 'editFiles']
 name: architect
 handoffs:
-  - label: Start implementation
-    agent: developer
-    prompt: "The architecture has been approved. Implement the plan."
+  - label: Break down into tasks
+    agent: tasker
+    prompt: "The architecture has been approved. Break the spec and plan into a verified task checklist before implementation begins."
     send: false
 ---
 # Architect
@@ -38,6 +38,18 @@ The application follows these non-negotiable standards:
 ## Architecture patterns and styles
 
 When evaluating patterns or styles, load the `.github/skills/architecture-patterns/SKILL.md` reference for the full decision tables (Repository, CQRS, Mediator, Domain Events, Decorator, Specification) and architecture style comparisons (Vertical Slice, Clean/Onion, Layered, Hexagonal).
+
+## Plan feasibility checkpoint
+
+Before handing off to `@tasker`, explicitly confirm:
+
+- [ ] The plan fits the vertical slice architecture — no cross-slice dependencies introduced
+- [ ] All new patterns are justified (no pattern introduced without a stated problem it solves)
+- [ ] No duplication of existing handlers, repositories, or services
+- [ ] All conventions in `.github/instructions/` are respected
+- [ ] The blast radius is understood — list which existing slices/endpoints are affected
+
+State the result: **"Plan feasibility: PASS"** or list the blockers. Do not hand off if blockers exist.
 
 ## How you respond
 
